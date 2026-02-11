@@ -1,15 +1,29 @@
 import React from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
+import Select from "react-select";
 
 const HookForm = () => {
   const {
     register,
     handleSubmit,
     formState: { errors },
+    control,
   } = useForm();
+  // {
+  //   defaultValues: {
+  //     name: "John",
+  //     email: "john@gmail.com",
+  //     gender: "male",
+  //   },
+  // }
   const onsubmit = (formData) => {
     console.log(formData);
   };
+  const option = [
+    { value: "chocolate", label: "Chocolate" },
+    { value: "strawberry", label: "Strawberry" },
+    { value: "vanilla", label: "Vanilla" },
+  ];
   return (
     <div>
       <div className="bg-white border rounded-lg px-8 py-6 mx-auto my-8 max-w-2xl">
@@ -103,9 +117,22 @@ const HookForm = () => {
             )}
           </div>
           <div>
+            <div className="mb-2">
+              <Controller
+                name="option"
+                control={control}
+                rules={{ required: "Select One Option" }}
+                render={({ field }) => (
+                  <Select {...field} isMulti options={option} />
+                )}
+              />
+              {errors.option && (
+                <p className="text-red-500">{errors.option.message}</p>
+              )}
+            </div>
             <button
               type="submit"
-              className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600"
+              className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 cursor-pointer"
             >
               Submit
             </button>
