@@ -1,6 +1,7 @@
 import React from "react";
 import { Controller, useForm } from "react-hook-form";
 import Select from "react-select";
+import z, { email } from "zod";
 
 const HookFormWithZod = () => {
   const {
@@ -24,10 +25,24 @@ const HookFormWithZod = () => {
     { value: "strawberry", label: "Strawberry" },
     { value: "vanilla", label: "Vanilla" },
   ];
+
+  const formSchema = z.object({
+    name: z
+      .string()
+      .required("Enter a Name")
+      .minLength(2, { message: "Name Must be more then 5 Character" })
+      .pattern(/^[A-Za-z]+$/i, { message: "Name Must be Alphabetic" }),
+      email:z.string().required('Enter a Email Address'),
+      gender:z.
+
+  });
+
   return (
     <div>
       <div className="bg-white border rounded-lg px-8 py-6 mx-auto my-8 max-w-2xl">
-        <h2 className="text-2xl font-medium mb-4">User Survey - React Hook Form With Zod</h2>
+        <h2 className="text-2xl font-medium mb-4">
+          User Survey - React Hook Form With Zod
+        </h2>
         <form onSubmit={handleSubmit(onsubmit)}>
           <div className="mb-4">
             <label
@@ -59,7 +74,7 @@ const HookFormWithZod = () => {
           </div>
           <div className="mb-4">
             <label
-              htmlFor="age"
+              htmlFor="email"
               className="block text-gray-700 font-medium mb-2"
             >
               Email
